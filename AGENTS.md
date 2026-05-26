@@ -2,44 +2,41 @@
 
 ## Project Structure & Module Organization
 
-This repository is currently a clean workspace with no committed source tree detected. As the project grows, keep the root focused on project metadata and place implementation files in predictable directories:
+This repository contains a React, TypeScript, Tailwind CSS, React Router, and Express prototype for an AI-powered MSP ticketing assistant embedded into an Automatey Manage-style PSA. Keep the root focused on project metadata and place implementation files in predictable directories:
 
-- `src/` for application or library code.
-- `tests/` for automated tests that mirror `src/` structure.
-- `assets/` or `public/` for static files such as images, fixtures, and sample data.
-- `docs/` for design notes, usage guides, and longer project documentation.
-
-Update this section when the first framework, package manager, or service layout is introduced.
+- `src/pages/` contains route-level pages such as the service board and ticket detail view.
+- `src/components/` contains reusable React UI components.
+- `src/services/` contains frontend API clients.
+- `server/index.js` contains the Express backend, in-memory ticket data, company data, and mock AI analyzer.
+- `src/types/ticket.ts` defines ticket and analysis types.
+- `README.md` documents local usage and the current API surface.
+- Add `tests/` when automated coverage is introduced.
 
 ## Build, Test, and Development Commands
 
-No build or test commands are currently defined in this workspace. When adding tooling, document the canonical commands here and prefer package scripts or task aliases over ad hoc shell commands.
-
-Examples to add when applicable:
-
-- `npm install` - install JavaScript dependencies.
-- `npm run dev` - start the local development server.
-- `npm test` - run the test suite.
-- `npm run lint` - run static analysis and formatting checks.
+- `npm install` - install project dependencies.
+- `npm run dev` - start the Express API on `4000` and Vite frontend, usually at `http://localhost:3000`.
+- `npm run dev:api` - start only the backend.
+- `npm run dev:web` - start only the frontend.
+- `npm run build` - run TypeScript checks and create a production build.
+- `npm run preview` - preview the production build locally.
 
 ## Coding Style & Naming Conventions
 
-Follow the conventions of the primary language or framework once selected. Until project tooling exists, use readable, conventional names and keep files organized by feature or responsibility. Prefer descriptive filenames such as `user-service.ts`, `data_loader.py`, or `CheckoutForm.jsx` over vague names such as `utils2` or `new_code`.
-
-Add formatter and linter details here when configured, including indentation, line length, import ordering, and naming rules.
+Use TypeScript with 2-space indentation, semicolons, and descriptive camelCase names for variables and functions. Use PascalCase for React components, such as `AIAssistantPanel`, and keep component files in `src/components/`. Keep route-level data loading in `src/pages/` and backend behavior in `server/index.js`.
 
 ## Testing Guidelines
 
-Place tests under `tests/` or alongside source files using the framework's standard naming pattern. Common examples include `*.test.ts`, `*.spec.ts`, `test_*.py`, or `*_test.go`.
+No automated test framework is configured yet. For now, verify changes with `npm run build` and browser checks against the Vite dev server.
 
-Each feature change should include tests for expected behavior and important edge cases. If a change cannot be tested automatically yet, document the manual verification steps in the pull request.
+When tests are added, place them under `tests/` or alongside components as `*.test.tsx`. Cover ticket switching, analysis loading/error states, note insertion, copy behavior, and mock analyzer category detection.
 
 ## Commit & Pull Request Guidelines
 
-No Git history is available in this workspace, so no repository-specific commit convention was detected. Use concise, imperative commit subjects, for example `Add login form validation` or `Fix CSV parsing for empty rows`.
+No Git history is available in this workspace, so no repository-specific commit convention was detected. Use concise, imperative commit subjects, for example `Add AI recommendation card` or `Handle analyzer error state`.
 
 Pull requests should include a short summary, test results, linked issues when relevant, and screenshots or recordings for visible UI changes. Keep PRs focused; separate unrelated refactors from behavior changes.
 
 ## Agent-Specific Instructions
 
-Before editing, inspect the current tree and preserve user changes. Do not introduce build tools, dependencies, or broad restructuring unless the task requires it. When new project conventions appear, update this guide so future contributors can follow the actual workflow.
+Before editing, inspect the current tree and preserve user changes. Do not add external dependencies unless they materially improve the MVP. Keep the backend API contract stable so future OpenAI, Azure OpenAI, or Claude integrations can replace the mock analyzer without rewriting the UI.
